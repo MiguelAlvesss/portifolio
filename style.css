@@ -1,0 +1,311 @@
+/* ===================== VARIÁVEIS ===================== */
+:root {
+  --bg: #0f0f11;
+  --panel: rgba(255,255,255,0.04);
+  --muted: rgba(255,255,255,0.82);
+  --accent: #e6b563;
+  --accent-soft: rgba(230,181,99,0.12);
+  --highlight: #f08a92;
+  --radius: 18px;
+  --transition: 0.35s cubic-bezier(.2,.9,.2,1);
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  scroll-behavior: smooth;
+}
+
+/* ---------- MODO CLARO ---------- */
+body.light {
+  --bg: #f7f5f0;
+  --panel: rgba(0,0,0,0.03);
+  --muted: #3e3d3c;
+  --accent: #e0a965;
+  --accent-soft: rgba(224,169,101,0.16);
+  --highlight: #d97f8b;
+}
+
+/* ===================== BASE ===================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; scroll-behavior: smooth; }
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--muted);
+  line-height: 1.6;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: 0 auto;
+}
+
+/* ===================== HEADER ===================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(10px) saturate(1.2);
+  background: rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+body.light .site-header {
+  background: rgba(255,255,255,0.65);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--accent);
+  letter-spacing: 0.6px;
+}
+.logo .dot { color: var(--highlight); }
+
+.nav {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .25s, transform .25s;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.nav a:hover {
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ===================== BOTÃO DE TEMA ===================== */
+#theme-toggle {
+  background: var(--accent-soft);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+#theme-toggle.rotate { transform: rotate(360deg) scale(1.08); }
+#theme-toggle:hover {
+  transform: scale(1.12) rotate(12deg);
+  box-shadow: 0 5px 14px rgba(0,0,0,0.3);
+}
+#theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(230,181,99,0.28), rgba(240,138,146,0.18));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#theme-toggle:hover::after { opacity: 1; }
+
+/* ===================== HERO ===================== */
+.section {
+  padding: 80px 0;
+  position: relative;
+  z-index: 2;
+}
+.hero {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+.hero-inner {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.hero-content {
+  max-width: 560px;
+}
+.title {
+  font-size: 52px;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+.subtitle {
+  font-size: 19px;
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+.cta-row {
+  display: flex;
+  gap: 14px;
+}
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all .25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #111;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.btn-primary:hover {
+  background: var(--highlight);
+  color: #fff;
+}
+.btn-ghost {
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--muted);
+  background: transparent;
+}
+body.light .btn-ghost { border-color: rgba(0,0,0,0.1); }
+
+/* ===================== FLOATING CARDS ===================== */
+.hero-cards {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.card {
+  width: 180px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  text-align: center;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 35px rgba(0,0,0,0.3);
+}
+.card h3 { margin: 6px 0; color: var(--accent); }
+.card p { font-size: 14px; }
+
+/* ===================== SOBRE ===================== */
+.about-inner {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.about-card {
+  width: 100%;
+  padding: 40px;
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.about-card h2 {
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+.avatar {
+  width: 220px;
+  height: 220px;
+  margin: 24px auto 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+.avatar img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+/* ===================== PROJETOS ===================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.proj-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-decoration: none;
+  color: var(--muted);
+  transition: transform .25s ease, box-shadow .25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.proj-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+}
+.proj-badge {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: var(--accent);
+  color: #111;
+  font-weight: 700;
+}
+
+/* ===================== HABILIDADES ===================== */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.skill-pill {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #111;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  min-width: 180px;
+  text-align: center;
+}
+
+/* ===================== CONTATO ===================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+.contact-card {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: center;
+  box-shadow: 0 8px 25px r
+}

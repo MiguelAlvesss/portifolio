@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfólio — Miguel Alves</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Background layers handled by CSS + JS -->
+  <div id="bg-layer"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home">Miguel<span class="dot">.</span></a>
+      <nav class="nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="controls">
+        <button id="theme-toggle" aria-label="Alternar tema">🌙</button>
+      </div>
+      <button class="burger" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Hero -->
+    <section id="home" class="section hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1 class="title neon">Miguel Alves</h1>
+          <p class="subtitle">Desenvolvedor • Criador • Entusiasta de UX</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projetos">VER PROJETOS</a>
+            <a class="btn btn-ghost" href="#contato">CONTATO</a>
+          </div>
+        </div>
+
+        <div class="hero-cards">
+          <div class="card float-card" data-float>
+            <h3>GitHub</h3>
+            <p>Repositórios e projetos</p>
+          </div>
+          <div class="card float-card" data-float>
+            <h3>Portfólio</h3>
+            <p>Trabalhos recente</p>
+          </div>
+          <div class="card float-card" data-float>
+            <h3>Blog</h3>
+            <p>Aprendizados e tutoriais</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="section about">
+      <div class="container about-inner reveal">
+        <div class="about-card">
+          <h2>Sobre Mim</h2>
+          <p>
+            Olá! Meu nome é <strong>Miguel Alves</strong>. Sou apaixonado por tecnologia e por transformar
+            ideias em experiências digitais. Gosto de projetos com bom design, performance e
+            interações modernas.
+          </p>
+          <div class="avatar" data-tilt>
+            <img src="WhatsApp Image 2025-11-07 at 07.30.16.jpeg" alt="Foto de Miguel Alves">
+          </div>          
+        </div>
+      </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="section projects">
+      <div class="container reveal">
+        <h2>Projetos</h2>
+        <div class="projects-grid">
+          <a class="proj-card" data-tilt href="#" >
+            <div class="proj-badge">Web</div>
+            <h3>Projeto 1</h3>
+            <p>App responsivo com animações e API</p>
+          </a>
+
+          <a class="proj-card" data-tilt href="#" >
+            <div class="proj-badge">Desktop</div>
+            <h3>Projeto 2</h3>
+            <p>Ferramenta desenvolvida em C#</p>
+          </a>
+
+          <a class="proj-card" data-tilt href="#" >
+            <div class="proj-badge">Data</div>
+            <h3>Projeto 3</h3>
+            <p>Banco de dados e dashboards</p>
+          </a>
+
+          <a class="proj-card" data-tilt href="#" >
+            <div class="proj-badge">UX</div>
+            <h3>Projeto 4</h3>
+            <p>Design de interface com protótipo</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades" class="section skills">
+      <div class="container reveal">
+        <h2>Habilidades</h2>
+        <div class="skills-grid">
+          <div class="skill-pill" data-tilt>MySQL</div>
+          <div class="skill-pill" data-tilt>C#</div>
+          <div class="skill-pill" data-tilt>Ambientes Computacionais</div>
+          <div class="skill-pill" data-tilt>Comunicação</div>
+          <div class="skill-pill" data-tilt>Organização</div>
+          <div class="skill-pill" data-tilt>Aprendizado Contínuo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section contact">
+      <div class="container reveal">
+        <h2>Contato</h2>
+        <div class="contact-grid">
+          <div class="contact-card" data-tilt>
+            <h4>Email</h4>
+            <p>miguelalves1575@gmail.com</p>
+          </div>
+          <div class="contact-card" data-tilt>
+            <h4>Telefone</h4>
+            <p>31-999999999</p>
+          </div>
+          <div class="contact-card" data-tilt>
+            <h4>Instagram</h4>
+            <p>@migalves_6</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Miguel Alves </p>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
+
+
